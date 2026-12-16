@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Button taps · calleighschneider.com</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" href="favicon.ico">
+<style>body{margin:0;background:#0a0a0a;color:#f5f5f5;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.w{max-width:620px;margin:0 auto;padding:24px 16px}h1{font-size:1.2rem;letter-spacing:.08em;margin:0 0 4px}h1 b{color:#FF2A2A}
+.sub{color:#a3a3a3;font-size:.85rem;margin-bottom:16px}table{width:100%;border-collapse:collapse}
+td,th{padding:10px 8px;border-bottom:1px solid #2a2a2a;text-align:left}th{color:#a3a3a3;font-weight:600;font-size:.8rem;letter-spacing:.08em}
+td.n{text-align:right;font-weight:800;color:#FF2A2A;font-variant-numeric:tabular-nums}.bar{height:4px;background:#CC0000;border-radius:2px;margin-top:5px}
+.tot{margin-top:14px;color:#a3a3a3;font-size:.85rem}button{background:#CC0000;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}</style></head>
+<body><div class="w"><h1>BUTTON <b>TAPS</b></h1><div class="sub">calleighschneider.com &middot; live counts from Abacus &middot; <span id="upd">loading…</span></div>
+<table><thead><tr><th>#</th><th>Button</th><th style="text-align:right">Taps</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="tot" id="tot"></p><button id="rf" type="button">Refresh</button></div>
+<script>
+var KEYS=[["tap-instagram-button", "INSTAGRAM"], ["tap-cash-app", "CASH APP"]],API='https://abacus.jasoncameron.dev/get/calleighschneider.com/';
+function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function load(){document.getElementById('upd').textContent='loading…';
+ Promise.all(KEYS.map(function(k){return fetch(API+encodeURIComponent(k[0]),{cache:'no-store'}).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return{t:k[1],n:Number(j.value)||0};}).catch(function(){return{t:k[1],n:0,err:1};});}))
+ .then(function(a){a.sort(function(x,y){return y.n-x.n;});var mx=Math.max(1,a[0]?a[0].n:1),tot=0,h='';
+  a.forEach(function(r,i){tot+=r.n;h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.t)+'<div class="bar" style="width:'+(r.n/mx*100).toFixed(1)+'%"></div></td><td class="n">'+(r.err?'?':r.n.toLocaleString('en-US'))+'</td></tr>';});
+  document.getElementById('rows').innerHTML=h;document.getElementById('tot').textContent='Total taps: '+tot.toLocaleString('en-US')+' across '+a.length+' buttons';
+  document.getElementById('upd').textContent='updated '+new Date().toLocaleTimeString();});}
+document.getElementById('rf').onclick=load;load();
+</script></body></html>
